@@ -8,3 +8,6 @@ hasil/
 rekap/
 app/src/__rubrik__/
 grader/daftar-kelas.json
+
+.env
+backend/.env

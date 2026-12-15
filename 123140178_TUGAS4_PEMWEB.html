@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>123140178_TUGAS4_PEMWEB</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #1e293b; max-width: 800px; margin: 40px auto; padding: 0 24px; }
+  h1 { font-size: 20px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; }
+  h2 { font-size: 16px; color: #0f172a; margin-top: 24px; }
+  .meta { background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; }
+  .box { border: 1px dashed #94a3b8; padding: 18px; border-radius: 6px; color: #475569; text-align: center; margin: 12px 0; }
+  code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>Tugas 4 Pengembangan Aplikasi Web — Integrasi AI pada Website UTS</h1>
+  <div class="meta">
+    <strong>Nama:</strong> Najwa Syahirah Rosyan<br>
+    <strong>NIM:</strong> 123140178<br>
+    <strong>Kelas:</strong> RB<br>
+    <strong>Tema UTS:</strong> Koleksi Tanaman Hias<br>
+    <strong>Tautan Repositori GitHub:</strong> <em>(Tempelkan tautan repo GitHub uts-paw kamu di sini setelah push)</em>
+  </div>
+
+  <h2>1. Pilihan Fitur AI &amp; Alasan Pemilihan Alat</h2>
+  <p>Saya memilih fitur <strong>Ringkas &amp; Saran Kategori Tanaman Hias</strong> yang terintegrasi dengan Website UTS saya. Untuk alatnya, saya memilih <strong>FastAPI + httpx + Pydantic</strong> di backend dan <strong>React fetch</strong> di frontend karena ringan, sudah terpasang pada proyek Tugas 3 sebelumnya, mendukung validasi skema JSON secara ketat, serta mudah diuji baik dalam mode tiruan maupun model sungguhan.</p>
+
+  <h2>2. Endpoint FastAPI dengan Validasi &amp; Keamanan Kunci API</h2>
+  <p>Saya menambahkan modul <code>app/ai.py</code> ke dalam backend FastAPI Tugas 3 dengan endpoint <code>POST /ringkas</code>. Seluruh konfigurasi dan kunci API (<code>LLM_API_KEY</code>) disimpan di file <code>.env</code> (tidak di-commit ke GitHub), dan setiap respons dari LLM divalidasi menggunakan Pydantic <code>Ringkasan.model_validate_json()</code> dengan penanganan error <code>502 Bad Gateway</code> apabila formatnya tidak sesuai.</p>
+
+  <h2>3. Integrasi Antarmuka React</h2>
+  <p>Saya menambahkan halaman <code>/ringkas</code> (<code>Ringkas.jsx</code>) di aplikasi React UTS yang terhubung ke endpoint <code>POST /ringkas</code> FastAPI. Halaman ini menampilkan indikator memuat dan perkiraan waktu, tombol <strong>Batalkan</strong> berbasis <code>AbortController</code>, hasil berlabel <strong>"Dibuat AI"</strong> yang dapat diedit oleh pengguna, serta pesan galat yang informatif saat server mati atau mengembalikan <code>502</code>.</p>
+
+  <h2>4. Tangkapan Layar Pengujian</h2>
+  <div class="box">[Tempelkan Screenshot Pengujian POST /ringkas di http://localhost:8000/docs]</div>
+  <div class="box">[Tempelkan Screenshot Halaman http://localhost:5173/ringkas dengan hasil "Dibuat AI" yang bisa diedit]</div>
+</body>
+</html>

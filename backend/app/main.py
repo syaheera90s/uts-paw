@@ -6,8 +6,10 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
 from app.models import Item, Kategori
+from app.ai import router as ai_router
 
 app = FastAPI(title="API Koleksi Tanaman Hias (UTS PAW)")
+app.include_router(ai_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://localhost:3000"],
